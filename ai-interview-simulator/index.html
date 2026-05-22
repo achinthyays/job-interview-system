@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Ethereal Background Orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- HOME VIEW -->
+        <div id="view-home" class="view active">
+            <button class="api-settings-btn" id="btn-open-settings" title="API Settings">
+                <i class="ph ph-gear"></i>
+            </button>
+            <div class="hero">
+                <h1>Elevate Your Interview Skills</h1>
+                <p>Practice with our AI-powered simulator. Experience realistic technical and behavioral interviews tailored to your target role with instant feedback.</p>
+                <button class="btn btn-secondary" id="btn-view-history" style="margin-top: 1rem;">
+                    <i class="ph ph-clock-counter-clockwise"></i> View Past Interviews
+                </button>
+            </div>
+            
+            <div class="glass-panel">
+                <h3>Select Your Target Role</h3>
+                <div class="roles-grid" id="roles-grid">
+                    <!-- Roles injected via JS -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-primary" id="btn-start-setup">
+                        <i class="ph ph-microphone-stage"></i> Start Interview
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERVIEW VIEW -->
+        <div id="view-interview" class="view">
+            <div class="interview-layout">
+                
+                <div class="question-area glass-panel">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <span class="question-badge" id="question-counter">Question 1 / 15</span>
+                        <span class="question-badge" id="timer" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">00:00</span>
+                    </div>
+                    
+                    <h2 class="question-text" id="question-text">Loading question...</h2>
+                    
+                    <textarea class="answer-box" id="answer-box" placeholder="Type your answer here or use voice recording..."></textarea>
+                    
+                    <div class="pause-overlay" id="pause-overlay">
+                        <i class="ph ph-pause-circle" style="font-size: 4rem; color: #6366f1; margin-bottom: 1rem;"></i>
+                        <h2>Interview Paused</h2>
+                        <p>Your timer is stopped, but anti-cheat monitoring is still active.</p>
+                        <button class="btn btn-primary" id="btn-resume-pause">Resume Interview</button>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <button class="btn btn-secondary" id="btn-record">
+                            <i class="ph ph-microphone" id="record-icon"></i> <span id="record-text">Voice Answer</span>
+                        </button>
+                        <button class="btn btn-secondary" id="btn-prev-question">
+                            <i class="ph ph-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn btn-secondary" id="btn-pause-interview" style="background: rgba(245, 158, 11, 0.1); color: #d97706; border-color: rgba(245, 158, 11, 0.3);">
+                            <i class="ph ph-pause"></i> Pause
+                        </button>
+                        <button class="btn btn-secondary" id="btn-quit-interview" style="background: rgba(239, 68, 68, 0.1); color: var(--danger); border-color: rgba(239, 68, 68, 0.3);">
+                            <i class="ph ph-x-circle"></i> Quit
+                        </button>
+                        <button class="btn btn-primary" id="btn-submit-answer" style="margin-left: auto;">
+                            Submit Answer <i class="ph ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="side-panel">
+                    <div class="glass-panel" style="padding: 1.5rem;">
+                        <h3 style="font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center;">
+                            Live Camera
+                            <div class="proctoring-status" id="proctoring-status">
+                                <i class="ph ph-shield-check"></i> Monitored
+                            </div>
+                        </h3>
+                        <div class="webcam-container">
+                            <video id="webcam-video" autoplay muted playsinline></video>
+                            <div class="recording-indicator">
+                                <div class="dot"></div> REC
+                            </div>
+                        </div>
+                        <p style="font-size: 0.8rem; margin-top: 1rem; margin-bottom: 0;">
+                            <i class="ph ph-warning-circle"></i> AI Anti-Cheat active. Ensure your face is visible and do not switch tabs.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- DASHBOARD VIEW -->
+        <div id="view-dashboard" class="view">
+            <div class="dashboard-header">
+                <h1>Interview Results</h1>
+                <p>Here is your comprehensive performance analysis.</p>
+            </div>
+
+            <div class="glass-panel" style="margin-bottom: 2rem;">
+                <div class="score-circle">
+                    <span class="score-value" id="final-score">85</span>
+                    <span class="score-label">Overall Score</span>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel" style="padding: 1rem;">
+                        <div class="metric-title">Role Knowledge</div>
+                        <div class="metric-value" id="score-tech">88%</div>
+                    </div>
+                    <div class="metric-card glass-panel" style="padding: 1rem;">
+                        <div class="metric-title">Communication</div>
+                        <div class="metric-value" id="score-comm">82%</div>
+                    </div>
+                    <div class="metric-card glass-panel" style="padding: 1rem;">
+                        <div class="metric-title">Analytical</div>
+                        <div class="metric-value" id="score-analytical">85%</div>
+                    </div>
+                    <div class="metric-card glass-panel" style="padding: 1rem;">
+                        <div class="metric-title" style="color: var(--primary);">Accuracy</div>
+                        <div class="metric-value" id="score-accuracy">85%</div>
+                    </div>
+                    <div class="metric-card glass-panel" style="padding: 1rem;">
+                        <div class="metric-title" style="color: var(--danger);">Trust / Proctoring</div>
+                        <div class="metric-value" id="score-trust">100%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-section">
+                <div class="glass-panel feedback-box">
+                    <h4><i class="ph ph-trend-up" style="color: var(--success);"></i> Strengths</h4>
+                    <ul id="strengths-list">
+                        <li>Excellent grasp of core technical concepts.</li>
+                        <li>Clear and concise communication.</li>
+                    </ul>
+                </div>
+                <div class="glass-panel feedback-box">
+                    <h4><i class="ph ph-trend-down" style="color: var(--danger);"></i> Areas for Improvement</h4>
+                    <ul id="weaknesses-list">
+                        <li>Consider elaborating more on edge cases.</li>
+                        <li>Avoid pausing for long durations during analytical answers.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem; display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-primary" onclick="window.location.reload()">
+                    <i class="ph ph-arrow-counter-clockwise"></i> Start New Session
+                </button>
+                <button class="btn btn-secondary" id="btn-dash-history">
+                    <i class="ph ph-clock-counter-clockwise"></i> View History
+                </button>
+            </div>
+        </div>
+
+        <!-- HISTORY VIEW -->
+        <div id="view-history" class="view">
+            <div class="dashboard-header">
+                <h1>Interview History</h1>
+                <p>Review your past performances or resume incomplete sessions.</p>
+            </div>
+
+            <div class="glass-panel">
+                <div class="history-list" id="history-list">
+                    <!-- History injected via JS -->
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-secondary" id="btn-back-home">
+                    <i class="ph ph-arrow-left"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Warning Modal -->
+    <div class="modal-overlay" id="warning-modal">
+        <div class="glass-panel modal-content">
+            <i class="ph ph-warning modal-icon"></i>
+            <h2>Proctoring Alert</h2>
+            <p id="warning-message">You switched tabs or exited full-screen mode. This has been logged.</p>
+            <button class="btn btn-primary" id="btn-dismiss-warning">Acknowledge</button>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="glass-panel modal-content">
+            <i class="ph ph-gear modal-icon" style="color: var(--primary);"></i>
+            <h2>API Settings</h2>
+            <p style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">Enter your free Groq API Key to enable semantic AI grading. Without this, grading relies on basic word length.</p>
+            <input type="password" id="api-key-input" class="answer-box" style="height: auto; padding: 0.8rem; margin-bottom: 1rem; text-align: center;" placeholder="Paste Groq API Key here...">
+            <button class="btn btn-primary" id="btn-save-settings" style="width: 100%;">Save Key</button>
+            <button class="btn btn-secondary" id="btn-close-settings" style="width: 100%; margin-top: 0.5rem;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <h2 id="loading-text">AI is Grading Your Interview...</h2>
+        <p>This may take up to 10 seconds.</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
